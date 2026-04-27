@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Food Delivery - Tu comida favorita a domicilio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb3ae",
+                        "primary": "#b71422",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed-variant": "#930014",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed-variant": "#514344",
+                        "tertiary-container": "#757474",
+                        "tertiary": "#5c5c5c",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "outline": "#8f6f6d",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "secondary": "#6a5b5b",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-fixed": "#241919",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-primary": "#ffb3ae",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-container": "#6e5f5f",
+                        "primary-fixed": "#ffdad7",
+                        "secondary-fixed-dim": "#d5c2c2",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "outline-variant": "#e4beba",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffcfb",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#efdbdb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#5b403e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "primary-container": "#db3237",
+                        "surface-tint": "#ba1724",
+                        "surface-dim": "#dadada",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed": "#f2dede",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#410004"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "margin": "1.5rem",
+                        "gutter": "1rem",
+                        "lg": "1.5rem",
+                        "sm": "0.5rem",
+                        "xl": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+
+<!-- ===== NAVBAR ===== -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 py-4">
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-red-500 dark:text-red-400" data-icon="location_on">location_on</span>
+        <div class="flex flex-col">
+            <span class="font-label-sm text-label-sm text-gray-400">Entregar en</span>
+            <span class="font-headline-sm text-label-bold">Nueva York, USA</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950 transition-colors active:scale-95">
+            <span class="material-symbols-outlined text-gray-400 dark:text-gray-500" data-icon="notifications">notifications</span>
+        </button>
+    </div>
+</header>
+
+<main class="pt-24 px-margin">
+    <!-- ===== HERO SEARCH SECTION ===== -->
+    <section class="mb-8">
+        <h1 class="font-display text-display mb-6 tracking-tight">¿Qué te gustaría <br/><span class="text-primary-container">comer hoy?</span></h1>
+        <div class="relative flex items-center">
+            <div class="absolute left-4 text-gray-400">
+                <span class="material-symbols-outlined" data-icon="search">search</span>
+            </div>
+            <input id="searchInput" class="w-full bg-surface-container-lowest border-none h-14 pl-12 pr-12 rounded-full shadow-sm focus:ring-2 focus:ring-primary-container/20 font-body-md text-body-md" placeholder="Busca comida, restaurantes..." type="text"/>
+            <button class="absolute right-4 w-8 h-8 rounded-full flex items-center justify-center text-primary-container hover:bg-red-50 transition-colors">
+                <span class="material-symbols-outlined" data-icon="mic">mic</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES SHELF ===== -->
+    <section class="mb-10 -mx-margin">
+        <div class="flex items-center justify-between px-margin mb-4">
+            <h2 class="font-headline-md text-headline-md">Categorías</h2>
+            <button class="text-primary-container font-label-bold text-label-bold hover:underline">Ver más</button>
+        </div>
+        <div class="flex overflow-x-auto hide-scrollbar gap-4 px-margin">
+            <!-- Category: Biryani (Active) -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center shadow-lg shadow-primary-container/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-white text-3xl" data-icon="restaurant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-on-background">Biryani</span>
+            </button>
+
+            <!-- Category: Pizza -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="local_pizza">local_pizza</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Pizza</span>
+            </button>
+
+            <!-- Category: Burger -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="lunch_dining">lunch_dining</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Burger</span>
+            </button>
+
+            <!-- Category: Bakery -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="bakery_dining">bakery_dining</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Repostería</span>
+            </button>
+
+            <!-- Category: Dessert -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="icecream">icecream</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Postres</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== POPULAR FOOD GRID ===== -->
+    <section class="mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-headline-md text-headline-md">Comida Popular</h2>
+            <button class="text-primary-container font-label-bold text-label-bold hover:underline">Ver más</button>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-2 gap-gutter">
+            <!-- Los productos se cargarán aquí con JavaScript -->
+        </div>
+    </section>
+
+    <!-- ===== PROMOTIONAL BANNER ===== -->
+    <section class="mb-8">
+        <div class="relative w-full h-40 rounded-[2.5rem] overflow-hidden bg-primary-container">
+            <div class="absolute inset-0 opacity-20">
+                <img alt="Fondo comida" class="w-full h-full object-cover grayscale mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn--fIn-A9s65CpzQLECQ65nAkafg8DCKdNeQJf8tq_xZO7dprSJ-lUo5g051ncOZ65Uu76mMLAIVatJf5zP0mkZ_a5d__wHFB5_sGOMN8H_hxdnsHz8_XaeEw6YnAC8Y-xLwXhXMDC102lSd2RspS7sA8uv1yRmJT8hY12DVwWjRoY7D1ltuNLW12otXuUJTcbIgQcqL9li2gnhl5_PyfmPJY0a6rCBhILw5YISVv8Ul8F9ldLntSJEDDRIjHG5CH8DtprRHlYV5V"/>
+            </div>
+            <div class="relative z-10 h-full p-8 flex flex-col justify-center">
+                <span class="bg-white/20 backdrop-blur-md text-white w-fit px-3 py-1 rounded-full text-[10px] font-label-bold uppercase tracking-widest mb-2">Oferta Limitada</span>
+                <h2 class="text-white font-headline-md text-headline-md mb-2">Envío Gratis en tu<br/>Primer Pedido</h2>
+                <p class="text-red-100 font-label-sm text-label-sm">Usa el código: BIENVENIDO20</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== BOTTOM NAVIGATION ===== -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 shadow-[0_-4px_20px_rgba(255,77,77,0.04)] flex justify-around items-center px-4 pb-6 pt-3 rounded-t-3xl">
+    <a class="flex flex-col items-center justify-center bg-red-50 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded-2xl px-4 py-1.5 active:scale-90 transition-all duration-200 hover:bg-red-100" href="#">
+        <span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Inicio</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="search">search</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Buscar</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Pedidos</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="person">person</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Perfil</span>
+    </a>
+</nav>
+
+<!-- ===== FLOATING ACTION BUTTON (CART) ===== -->
+<div class="fixed bottom-24 right-6 z-40">
+    <button id="cartBtn" class="bg-primary-container text-white w-14 h-14 rounded-2xl shadow-xl shadow-primary-container/30 flex items-center justify-center active:scale-95 transition-all hover:shadow-2xl">
+        <span class="material-symbols-outlined text-[28px]" data-icon="shopping_cart">shopping_cart</span>
+        <div id="cartCount" class="absolute -top-1 -right-1 bg-white text-primary-container text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+            0
+        </div>
+    </button>
+</div>
+
+<!-- ===== CART MODAL ===== -->
+<div id="cartModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end md:items-center md:justify-center">
+    <div class="bg-white w-full md:w-96 rounded-t-3xl md:rounded-3xl p-6 max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="font-display text-display">Carrito</h2>
+            <button id="closeCart" class="p-2 hover:bg-gray-100 rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        
+        <div id="cartItems" class="space-y-4 mb-6">
+            <!-- Items del carrito aquí -->
+        </div>
+        
+        <div id="emptyCartMsg" class="text-center py-8 text-gray-400">
+            <p>Tu carrito está vacío</p>
+        </div>
+        
+        <div id="cartSummary" class="hidden space-y-3 pt-4 border-t border-gray-200">
+            <div class="flex justify-between">
+                <span>Total:</span>
+                <span id="cartTotal" class="font-bold text-primary-container">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="w-full bg-primary-container text-white py-3 rounded-full font-headline-sm hover:opacity-90 transition-all">
+                Hacer Pedido
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+    
+    // Cargar productos
+    async function loadProducts() {
+        try {
+            const response = await fetch(`${API_URL}/api/products`);
+            const result = await response.json();
+            
+            if (result.success) {
+                renderProducts(result.data);
+            }
+        } catch (error) {
+            console.error('Error cargando productos:', error);
+        }
+    }
+    
+    // Renderizar productos
+    function renderProducts(products) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = products.map(product => `
+            <div class="bg-white rounded-[2rem] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-3 group relative hover:shadow-lg transition-shadow">
+                <div class="relative w-full aspect-square overflow-hidden rounded-[1.5rem]">
+                    <img alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${product.image}"/>
+                    <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform hover:bg-white">
+                        <span class="material-symbols-outlined text-gray-300 text-[18px]" data-icon="favorite">favorite</span>
+                    </button>
+                    <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full font-label-sm">${product.calories} kcal</div>
+                </div>
+                <div class="px-1 flex flex-col gap-1">
+                    <h3 class="font-headline-sm text-label-bold truncate">${product.name}</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary-container font-headline-md text-headline-sm">$${product.price.toFixed(2)}</span>
+                        <button onclick="addToCart(${product.id})" class="bg-primary-container text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20 active:scale-95 transition-all hover:shadow-xl">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Agregar al carrito
+    async function addToCart(productId) {
+        try {
+            const response = await fetch(`${API_URL}/api/cart`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, quantity: 1, size: 'Medium' })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                updateCartCount();
+                alert(`${result.message}! ✓`);
+            }
+        } catch (error) {
+            console.error('Error agregando al carrito:', error);
+        }
+    }
+    
+    // Actualizar contador del carrito
+    async function updateCartCount() {
+        try {
+            const response = await fetch(`${API_URL}/api/cart`);
+            const result = await response.json();
+            
+            if (result.success) {
+                const cartBtn = document.getElementById('cartCount');
+                cartBtn.textContent = result.data.length;
+            }
+        } catch (error) {
+            console.error('Error actualizando carrito:', error);
+        }
+    }
+    
+    // Mostrar carrito
+    async function showCart() {
+        try {
+            const response = await fetch(`${API_URL}/api/cart`);
+            const result = await response.json();
+            
+            if (result.success) {
+                renderCart(result.data, result.total);
+                document.getElementById('cartModal').classList.remove('hidden');
+            }
+        } catch (error) {
+            console.error('Error mostrando carrito:', error);
+        }
+    }
+    
+    // Renderizar carrito
+    function renderCart(items, total) {
+        const cartItems = document.getElementById('cartItems');
+        const emptyMsg = document.getElementById('emptyCartMsg');
+        const summary = document.getElementById('cartSummary');
+        const cartTotal = document.getElementById('cartTotal');
+        
+        if (items.length === 0) {
+            cartItems.innerHTML = '';
+            emptyMsg.classList.remove('hidden');
+            summary.classList.add('hidden');
+        } else {
+            emptyMsg.classList.add('hidden');
+            summary.classList.remove('hidden');
+            cartTotal.textContent = `$${total}`;
+            cartItems.innerHTML = items.map(item => `
+                <div class="flex gap-3 bg-gray-50 p-3 rounded-2xl">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover"/>
+                    <div class="flex-1">
+                        <h4 class="font-label-bold">${item.name}</h4>
+                        <p class="text-gray-400 text-xs mb-2">${item.size}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-container font-bold">$${(item.price * item.quantity).toFixed(2)}</span>
+                            <div class="flex gap-2 items-center">
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1}, '${item.size}')" class="text-primary-container font-bold">−</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1}, '${item.size}')" class="text-primary-container font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+    
+    // Actualizar cantidad
+    async function updateQuantity(productId, quantity, size) {
+        if (quantity <= 0) {
+            if (confirm('¿Eliminar del carrito?')) {
+                deleteFromCart(productId, size);
+            }
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API_URL}/api/cart/${productId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ quantity, size })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                showCart();
+                updateCartCount();
+            }
+        } catch (error) {
+            console.error('Error actualizando cantidad:', error);
+        }
+    }
+    
+    // Eliminar del carrito
+    async function deleteFromCart(productId, size) {
+        try {
+            const response = await fetch(`${API_URL}/api/cart/${productId}?size=${size}`, {
+                method: 'DELETE'
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                showCart();
+                updateCartCount();
+            }
+        } catch (error) {
+            console.error('Error eliminando del carrito:', error);
+        }
+    }
+    
+    // Hacer pedido
+    async function checkout() {
+        const customer = prompt('¿Tu nombre?') || 'Cliente';
+        const address = prompt('¿Tu dirección?') || 'Dirección no especificada';
+        const phone = prompt('¿Tu teléfono?') || '0000000000';
+        
+        try {
+            const response = await fetch(`${API_URL}/api/orders`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ customer, address, phone })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                alert(`¡Pedido creado exitosamente!\nID: ${result.data.id}`);
+                document.getElementById('cartModal').classList.add('hidden');
+                showCart();
+                updateCartCount();
+            }
+        } catch (error) {
+            console.error('Error creando pedido:', error);
+        }
+    }
+    
+    // Event listeners
+    document.getElementById('cartBtn').addEventListener('click', showCart);
+    document.getElementById('closeCart').addEventListener('click', () => {
+        document.getElementById('cartModal').classList.add('hidden');
+    });
+    document.getElementById('checkoutBtn').addEventListener('click', checkout);
+    
+    // Cargar productos al iniciar
+    loadProducts();
+    updateCartCount();
+</script>
+
+</body>
+</html>

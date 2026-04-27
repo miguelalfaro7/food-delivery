@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Food Delivery - Tu comida favorita a domicilio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb3ae",
+                        "primary": "#b71422",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed-variant": "#930014",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed-variant": "#514344",
+                        "tertiary-container": "#757474",
+                        "tertiary": "#5c5c5c",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "outline": "#8f6f6d",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "secondary": "#6a5b5b",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-fixed": "#241919",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-primary": "#ffb3ae",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-container": "#6e5f5f",
+                        "primary-fixed": "#ffdad7",
+                        "secondary-fixed-dim": "#d5c2c2",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "outline-variant": "#e4beba",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffcfb",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#efdbdb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#5b403e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "primary-container": "#db3237",
+                        "surface-tint": "#ba1724",
+                        "surface-dim": "#dadada",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed": "#f2dede",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#410004"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "margin": "1.5rem",
+                        "gutter": "1rem",
+                        "lg": "1.5rem",
+                        "sm": "0.5rem",
+                        "xl": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+
+<!-- ===== NAVBAR ===== -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 py-4">
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-red-500 dark:text-red-400" data-icon="location_on">location_on</span>
+        <div class="flex flex-col">
+            <span class="font-label-sm text-label-sm text-gray-400">Entregar en</span>
+            <span class="font-headline-sm text-label-bold">Nueva York, USA</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950 transition-colors active:scale-95">
+            <span class="material-symbols-outlined text-gray-400 dark:text-gray-500" data-icon="notifications">notifications</span>
+        </button>
+    </div>
+</header>
+
+<main class="pt-24 px-margin">
+    <!-- ===== HERO SEARCH SECTION ===== -->
+    <section class="mb-8">
+        <h1 class="font-display text-display mb-6 tracking-tight">¿Qué te gustaría <br/><span class="text-primary-container">comer hoy?</span></h1>
+        <div class="relative flex items-center">
+            <div class="absolute left-4 text-gray-400">
+                <span class="material-symbols-outlined" data-icon="search">search</span>
+            </div>
+            <input class="w-full bg-surface-container-lowest border-none h-14 pl-12 pr-12 rounded-full shadow-sm focus:ring-2 focus:ring-primary-container/20 font-body-md text-body-md" placeholder="Busca comida, restaurantes..." type="text"/>
+            <button class="absolute right-4 w-8 h-8 rounded-full flex items-center justify-center text-primary-container hover:bg-red-50 transition-colors">
+                <span class="material-symbols-outlined" data-icon="mic">mic</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES SHELF ===== -->
+    <section class="mb-10 -mx-margin">
+        <div class="flex items-center justify-between px-margin mb-4">
+            <h2 class="font-headline-md text-headline-md">Categorías</h2>
+            <button class="text-primary-container font-label-bold text-label-bold hover:underline">Ver más</button>
+        </div>
+        <div class="flex overflow-x-auto hide-scrollbar gap-4 px-margin">
+            <!-- Category: Biryani (Active) -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center shadow-lg shadow-primary-container/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-white text-3xl" data-icon="restaurant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-on-background">Biryani</span>
+            </button>
+
+            <!-- Category: Pizza -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="local_pizza">local_pizza</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Pizza</span>
+            </button>
+
+            <!-- Category: Burger -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="lunch_dining">lunch_dining</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Burger</span>
+            </button>
+
+            <!-- Category: Bakery -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="bakery_dining">bakery_dining</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Repostería</span>
+            </button>
+
+            <!-- Category: Dessert -->
+            <button class="flex flex-col items-center gap-3 shrink-0 group">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                    <span class="material-symbols-outlined text-gray-400 text-3xl" data-icon="icecream">icecream</span>
+                </div>
+                <span class="font-label-bold text-label-bold text-secondary">Postres</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== POPULAR FOOD GRID ===== -->
+    <section class="mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-headline-md text-headline-md">Comida Popular</h2>
+            <button class="text-primary-container font-label-bold text-label-bold hover:underline">Ver más</button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter">
+            <!-- Food Card 1 -->
+            <div class="bg-white rounded-[2rem] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-3 group relative hover:shadow-lg transition-shadow">
+                <div class="relative w-full aspect-square overflow-hidden rounded-[1.5rem]">
+                    <img alt="Pizza Pepperoni" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5yTrfh7O53IRRhBSWFoJjXp4jQ5baJ3rBmZxVdkT1OyncZ76FoiMCNxoxeb_NkHVp0wVqhLK2TWF1tzT4Bjzv06QYpplscmpKpDBWH-Q5avJ-hkeMeGXcmPZRxkNy_LcGxn84qijAG5UV-x4mBvnQnQSwPbiHopuEmfVHr2-EynF3Hoy7VKb9Uy7R6nJh6gmsgJWjBW2a5FbnaKMkVjdSp38xNQ166-sneijAdaH93FKbBtSIzrpVigQg8tnBB1IC5um2nj64PjVr"/>
+                    <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform hover:bg-white">
+                        <span class="material-symbols-outlined text-red-500 text-[18px]" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    </button>
+                    <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full font-label-sm">480 kcal</div>
+                </div>
+                <div class="px-1 flex flex-col gap-1">
+                    <h3 class="font-headline-sm text-label-bold truncate">Pizza Pepperoni</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary-container font-headline-md text-headline-sm">$12.50</span>
+                        <button class="bg-primary-container text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20 active:scale-95 transition-all hover:shadow-xl">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Card 2 -->
+            <div class="bg-white rounded-[2rem] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-3 group relative hover:shadow-lg transition-shadow">
+                <div class="relative w-full aspect-square overflow-hidden rounded-[1.5rem]">
+                    <img alt="Hamburguesa Doble Queso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC--HRB47Sju3BXD2mKOFBE-aZc7Si-qFUGsvmvAAA4QT_UJ7zOD8CnmcspmQasMsyhoRGjgxVAtdQOldkgXaF7qQ-enQj_4FuO7gIReMRK2F0lhqTEz1FUYMnsLrbEsyqYcPVs0fSBMeho-OyS2P8PKxFtYidrwlz8pgcNFG28MwF5NwWZ31fwlgZ6XviThK7tXcRxwUCCPHtE21fkqbfohMArCL1VkpRI-zuAzbY88RupdK1K1htdB2LiV4cxxaDO-y1WU-3ReDDI"/>
+                    <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform hover:bg-white">
+                        <span class="material-symbols-outlined text-gray-300 text-[18px]" data-icon="favorite">favorite</span>
+                    </button>
+                    <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full font-label-sm">650 kcal</div>
+                </div>
+                <div class="px-1 flex flex-col gap-1">
+                    <h3 class="font-headline-sm text-label-bold truncate">Hamburguesa Doble</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary-container font-headline-md text-headline-sm">$9.90</span>
+                        <button class="bg-primary-container text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20 active:scale-95 transition-all hover:shadow-xl">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Card 3 -->
+            <div class="bg-white rounded-[2rem] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-3 group relative hover:shadow-lg transition-shadow">
+                <div class="relative w-full aspect-square overflow-hidden rounded-[1.5rem]">
+                    <img alt="Biryani de Pollo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKQ-IPjl_QcnERvFNyFu_EmwP-tyJiV0QMoayVeJbmJnuAAJT2MRBojMCzG_MUWvtQdm_3ZWda9oIcHSzL_mTa1beMrfoMgxLZaEf7U0Fs-Py-WgqAy39AG9WY9WkLifcXeXfSo_XLXGl9tnox0uimNsA4aVQ2vnBknrbAHbpR4AHtvtPRAo2l6-F2y4hlwXmLm1Jse6PDvbdkKB4kKyZP1wYZb8r4x7_jhZ7IzkAeqbvYNhnghKH4a31MXJfEMPPIO3JHdC2HOxEk"/>
+                    <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform hover:bg-white">
+                        <span class="material-symbols-outlined text-gray-300 text-[18px]" data-icon="favorite">favorite</span>
+                    </button>
+                    <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full font-label-sm">520 kcal</div>
+                </div>
+                <div class="px-1 flex flex-col gap-1">
+                    <h3 class="font-headline-sm text-label-bold truncate">Biryani Hyderabadi</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary-container font-headline-md text-headline-sm">$15.00</span>
+                        <button class="bg-primary-container text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20 active:scale-95 transition-all hover:shadow-xl">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Card 4 -->
+            <div class="bg-white rounded-[2rem] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col gap-3 group relative hover:shadow-lg transition-shadow">
+                <div class="relative w-full aspect-square overflow-hidden rounded-[1.5rem]">
+                    <img alt="Ensalada Saludable" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdStbrRtHc-bJc5WBP7DHRzkDN50Bu6YKaGvSGfDg_k7oAqffqLo-tngsRRSCp-0qVDC6U3KXi_TeRxFNcVb_dqvrrCp712sZ0HtgoFHeMXPWox8M-MrN7B67ElUjA5OMbl9dutoDzmZbei0fHSOCc6hys7xJBRGu-7wG8RZ702BFh2gDnSCWo0tal9lGlX1JIf_0bZ6QreUK6DfKe9wEOaOUxmVOvPGH4s8FNeSb-8CgcVAu1VyB2LqRLkknUthCK3oT9hsrBQs6v"/>
+                    <button class="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm active:scale-90 transition-transform hover:bg-white">
+                        <span class="material-symbols-outlined text-gray-300 text-[18px]" data-icon="favorite">favorite</span>
+                    </button>
+                    <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full font-label-sm">340 kcal</div>
+                </div>
+                <div class="px-1 flex flex-col gap-1">
+                    <h3 class="font-headline-sm text-label-bold truncate">Ensalada Quinoa</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary-container font-headline-md text-headline-sm">$11.20</span>
+                        <button class="bg-primary-container text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20 active:scale-95 transition-all hover:shadow-xl">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROMOTIONAL BANNER ===== -->
+    <section class="mb-8">
+        <div class="relative w-full h-40 rounded-[2.5rem] overflow-hidden bg-primary-container">
+            <div class="absolute inset-0 opacity-20">
+                <img alt="Fondo comida" class="w-full h-full object-cover grayscale mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn--fIn-A9s65CpzQLECQ65nAkafg8DCKdNeQJf8tq_xZO7dprSJ-lUo5g051ncOZ65Uu76mMLAIVatJf5zP0mkZ_a5d__wHFB5_sGOMN8H_hxdnsHz8_XaeEw6YnAC8Y-xLwXhXMDC102lSd2RspS7sA8uv1yRmJT8hY12DVwWjRoY7D1ltuNLW12otXuUJTcbIgQcqL9li2gnhl5_PyfmPJY0a6rCBhILw5YISVv8Ul8F9ldLntSJEDDRIjHG5CH8DtprRHlYV5V"/>
+            </div>
+            <div class="relative z-10 h-full p-8 flex flex-col justify-center">
+                <span class="bg-white/20 backdrop-blur-md text-white w-fit px-3 py-1 rounded-full text-[10px] font-label-bold uppercase tracking-widest mb-2">Oferta Limitada</span>
+                <h2 class="text-white font-headline-md text-headline-md mb-2">Envío Gratis en tu<br/>Primer Pedido</h2>
+                <p class="text-red-100 font-label-sm text-label-sm">Usa el código: BIENVENIDO20</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== BOTTOM NAVIGATION ===== -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 shadow-[0_-4px_20px_rgba(255,77,77,0.04)] flex justify-around items-center px-4 pb-6 pt-3 rounded-t-3xl">
+    <a class="flex flex-col items-center justify-center bg-red-50 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded-2xl px-4 py-1.5 active:scale-90 transition-all duration-200 hover:bg-red-100" href="#">
+        <span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Inicio</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="search">search</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Buscar</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Pedidos</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-4 py-1.5 hover:text-red-400 dark:hover:text-red-300 active:scale-90 transition-all duration-200" href="#">
+        <span class="material-symbols-outlined" data-icon="person">person</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Perfil</span>
+    </a>
+</nav>
+
+<!-- ===== FLOATING ACTION BUTTON (CART) ===== -->
+<div class="fixed bottom-24 right-6 z-40">
+    <button class="bg-primary-container text-white w-14 h-14 rounded-2xl shadow-xl shadow-primary-container/30 flex items-center justify-center active:scale-95 transition-all hover:shadow-2xl">
+        <span class="material-symbols-outlined text-[28px]" data-icon="shopping_cart">shopping_cart</span>
+        <div class="absolute -top-1 -right-1 bg-white text-primary-container text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+            2
+        </div>
+    </button>
+</div>
+
+<script>
+const API_URL = "http://localhost:5000/api";
+
+// ===== OBTENER PRODUCTOS =====
+async function getProducts() {
+    const res = await fetch(`${API_URL}/products`);
+    const data = await res.json();
+    console.log("Productos:", data.data);
+}
+
+getProducts();
+</script>
+
+<script>
+const API = "http://localhost:5000/api";
+
+// detectar TODOS los botones "+"
+document.querySelectorAll('button').forEach((btn, index) => {
+    if (btn.innerText.trim() === "add") {
+        btn.onclick = () => addToCart(index + 1);
+    }
+});
+
+// agregar al carrito
+async function addToCart(productId) {
+    await fetch(`${API}/cart`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            productId: productId,
+            quantity: 1
+        })
+    });
+
+    updateCart();
+}
+
+// actualizar contador
+async function updateCart() {
+    const res = await fetch(`${API}/cart`);
+    const data = await res.json();
+
+    let counter = document.querySelector('[class*="absolute"][class*="rounded-full"]');
+    if (counter) counter.innerText = data.itemCount;
+}
+
+// iniciar
+updateCart();
+</script>
+
+<script>
+// ===== MODAL CARRITO AUTOMÁTICO =====
+function createCartModal() {
+    if (document.getElementById("cart-modal")) return;
+
+    const div = document.createElement("div");
+    div.id = "cart-modal";
+    div.style.display = "none";
+    div.style.position = "fixed";
+    div.style.top = "0";
+    div.style.left = "0";
+    div.style.width = "100%";
+    div.style.height = "100%";
+    div.style.background = "rgba(0,0,0,0.5)";
+    div.style.zIndex = "9999";
+    div.style.justifyContent = "center";
+    div.style.alignItems = "center";
+
+    div.innerHTML = `
+        <div style="background:white;padding:20px;border-radius:10px;width:300px;max-height:80%;overflow:auto">
+            <h2>🛒 Carrito</h2>
+            <div id="cart-items"></div>
+            <h3>Total: $<span id="cart-total">0</span></h3>
+            <button onclick="closeCart()" style="margin-top:10px;background:red;color:white;padding:10px;border:none;border-radius:5px;width:100%">
+                Cerrar
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(div);
+}
+
+// ===== ABRIR CARRITO (CLICK EN ICONO AUTOMÁTICO) =====
+document.addEventListener("click", (e) => {
+    if (e.target.innerText === "shopping_cart") {
+        openCart();
+    }
+});
+
+function openCart() {
+    createCartModal();
+    document.getElementById("cart-modal").style.display = "flex";
+    loadCart();
+}
+
+function closeCart() {
+    document.getElementById("cart-modal").style.display = "none";
+}
+
+// ===== CARGAR CARRITO =====
+async function loadCart() {
+    const res = await fetch("http://localhost:5000/api/cart");
+    const data = await res.json();
+
+    const container = document.getElementById("cart-items");
+    container.innerHTML = "";
+
+    data.data.forEach(item => {
+        container.innerHTML += `
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #ccc;padding:5px 0">
+                <span>${item.name} x${item.quantity}</span>
+                <span>$${item.price * item.quantity}</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("cart-total").innerText = data.total;
+}
+</script>
+
+<script>
+// ===== AGREGAR BOTÓN CHECKOUT AL MODAL =====
+function addCheckoutButton() {
+    const modal = document.querySelector("#cart-modal div");
+    if (!modal || document.getElementById("checkout-btn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "checkout-btn";
+    btn.innerText = "Hacer pedido";
+    btn.style.marginTop = "10px";
+    btn.style.background = "green";
+    btn.style.color = "white";
+    btn.style.padding = "10px";
+    btn.style.border = "none";
+    btn.style.borderRadius = "5px";
+    btn.style.width = "100%";
+
+    btn.onclick = checkout;
+
+    modal.appendChild(btn);
+}
+
+// ===== HACER PEDIDO =====
+async function checkout() {
+    const res = await fetch("http://localhost:5000/api/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            customer: "Felipe",
+            address: "Tu dirección",
+            phone: "123456789"
+        })
+    });
+
+    const data = await res.json();
+
+    alert("✅ Pedido realizado con éxito");
+
+    closeCart();
+    updateCart();
+}
+
+// ===== MODIFICAR openCart PARA AGREGAR BOTÓN =====
+const originalOpenCart = openCart;
+openCart = function() {
+    originalOpenCart();
+    setTimeout(addCheckoutButton, 200);
+};
+</script>
+
+</body>
+</html>
